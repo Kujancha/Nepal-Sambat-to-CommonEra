@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepal Sambat Historical Chronology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            crimson: {
+              600: '#9B2C2C',
+              700: '#7F2323',
+              50: '#FDF2F2',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-paper text-stone-900 font-sans antialiased min-h-screen">
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- Header -->
+    <header class="border-b border-stone-200/90 pb-7 mb-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-crimson-600 mb-2">
+        Historical Chronology · Nepal Sambat
+      </p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-stone-900 mb-2.5">
+        Nepal Sambat Date Reconstructor
+      </h1>
+      <p class="text-sm sm:text-base text-stone-600 max-w-2xl leading-relaxed">
+        Select the standardized meaning of each lunar element regardless of manuscript spelling.
+        Reconstructed dates are returned in the proleptic Gregorian calendar.
+      </p>
+    </header>
+
+    <!-- Input Card -->
+    <form id="date-form" class="bg-white border border-stone-200/90 rounded-2xl shadow-sm p-5 sm:p-7 mb-8 space-y-6">
+      <div>
+        <h2 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400 mb-4">
+          Manuscript Date Elements
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <!-- Year -->
+          <div class="sm:col-span-4">
+            <label for="year" class="block text-sm font-medium text-stone-700 mb-1.5">
+              Nepal Sambat year
+            </label>
+            <input
+              id="year"
+              type="number"
+              step="1"
+              value="822"
+              required
+              class="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 tabular-nums focus:bg-white focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 outline-none transition"
+            />
+          </div>
+
+          <!-- Month -->
+          <div class="sm:col-span-8">
+            <label for="month" class="block text-sm font-medium text-stone-700 mb-1.5">
+              Lunar month <span class="text-stone-400 font-normal">(Sanskrit / Newar)</span>
+            </label>
+            <select
+              id="month"
+              class="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 outline-none transition"
+            ></select>
+            <p class="mt-1 text-xs text-stone-400">Leave unknown when the source omits the month.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 mt-4">
+          <!-- Paksha Segmented Toggle -->
+          <div class="sm:col-span-5">
+            <span class="block text-sm font-medium text-stone-700 mb-1.5">
+              Pakṣa <span class="text-stone-400 font-normal">(lunar fortnight)</span>
+            </span>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-stone-100 border border-stone-200/80">
+              <button
+                type="button"
+                data-paksha="shukla"
+                class="paksha-btn rounded-lg py-2 px-3 text-xs sm:text-sm font-medium transition text-center"
+              >
+                Śukla · Bright
+              </button>
+              <button
+                type="button"
+                data-paksha="krishna"
+                class="paksha-btn rounded-lg py-2 px-3 text-xs sm:text-sm font-medium transition text-center"
+              >
+                Kṛṣṇa · Dark
+              </button>
+            </div>
+          </div>
+
+          <!-- Tithi -->
+          <div class="sm:col-span-7">
+            <label for="tithi" class="block text-sm font-medium text-stone-700 mb-1.5">
+              Tithi <span class="text-stone-400 font-normal">(lunar day)</span>
+            </label>
+            <select
+              id="tithi"
+              class="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 outline-none transition"
+            ></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Filters -->
+      <div class="border-t border-stone-100 pt-5">
+        <h2 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400 mb-4">
+          Optional Filters
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="weekday" class="block text-sm font-medium text-stone-700 mb-1.5">
+              Weekday <span class="text-stone-400 font-normal">(vāra)</span>
+            </label>
+            <select
+              id="weekday"
+              class="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 outline-none transition"
+            ></select>
+          </div>
+          <div>
+            <label for="adhika" class="block text-sm font-medium text-stone-700 mb-1.5">
+              Month occurrence <span class="text-stone-400 font-normal">(adhika)</span>
+            </label>
+            <select
+              id="adhika"
+              class="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 focus:bg-white focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 outline-none transition"
+            >
+              <option value="any">Any / unknown</option>
+              <option value="ordinary">Ordinary month only</option>
+              <option value="intercalary">Intercalary month only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="pt-1 flex items-center gap-3">
+        <button
+          id="submit-btn"
+          type="submit"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 active:scale-[0.99] text-white text-sm font-medium px-6 py-2.5 shadow-sm transition"
+        >
+          Reconstruct Gregorian Dates
+        </button>
+        <span id="loading-indicator" class="hidden text-xs text-stone-400">Calculating…</span>
+      </div>
+    </form>
+
+    <!-- Results Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <p id="results-summary" class="text-sm text-stone-600"></p>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="copy-all-btn"
+          type="button"
+          class="hidden items-center gap-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-700 transition"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy all dates</span>
+        </button>
+
+        <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5 text-xs font-medium">
+          <button type="button" id="view-cards-btn" class="rounded-md px-3 py-1 transition">Cards</button>
+          <button type="button" id="view-table-btn" class="rounded-md px-3 py-1 transition">Table</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error / Empty / Results -->
+    <div id="results-container"></div>
+  </main>
+
+  <script>
+    const META = __META_JSON__;
+
+    let state = {
+      paksha: 'shukla',
+      view: 'cards',
+      candidates: [],
+    };
+
+    const form = document.getElementById('date-form');
+    const yearInput = document.getElementById('year');
+    const monthSelect = document.getElementById('month');
+    const tithiSelect = document.getElementById('tithi');
+    const weekdaySelect = document.getElementById('weekday');
+    const adhikaSelect = document.getElementById('adhika');
+    const resultsContainer = document.getElementById('results-container');
+    const resultsSummary = document.getElementById('results-summary');
+    const copyAllBtn = document.getElementById('copy-all-btn');
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const viewCardsBtn = document.getElementById('view-cards-btn');
+    const viewTableBtn = document.getElementById('view-table-btn');
+
+    const COPY_ICON = `
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>`;
+    const CHECK_ICON = `
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>`;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function populateMonths() {
+      monthSelect.innerHTML = '';
+      const unknown = new Option('Unknown / not recorded', '');
+      monthSelect.add(unknown);
+      for (const m of META.months) {
+        const opt = new Option(m.label, m.value);
+        if (m.value === META.defaultMonth) opt.selected = true;
+        monthSelect.add(opt);
+      }
+    }
+
+    function populateWeekdays() {
+      weekdaySelect.innerHTML = '';
+      for (const w of META.weekdays) {
+        weekdaySelect.add(new Option(w.label, w.value));
+      }
+    }
+
+    function populateTithis(selectedValue = 15) {
+      tithiSelect.innerHTML = '';
+      META.tithis.forEach((name, idx) => {
+        const num = idx + 1;
+        let labelName = name;
+        if (num === 15) {
+          labelName = state.paksha === 'shukla'
+            ? 'Pūrṇimā (full moon)'
+            : 'Amāvasyā (new moon)';
+        }
+        const opt = new Option(`${String(num).padStart(2, '0')} — ${labelName}`, String(num));
+        if (num === Number(selectedValue)) opt.selected = true;
+        tithiSelect.add(opt);
+      });
+    }
+
+    function updatePakshaUI() {
+      document.querySelectorAll('.paksha-btn').forEach((btn) => {
+        const active = btn.dataset.paksha === state.paksha;
+        btn.className = active
+          ? 'paksha-btn rounded-lg py-2 px-3 text-xs sm:text-sm font-medium transition text-center bg-white text-stone-900 shadow-sm'
+          : 'paksha-btn rounded-lg py-2 px-3 text-xs sm:text-sm font-medium transition text-center text-stone-500 hover:text-stone-800';
+      });
+      populateTithis(tithiSelect.value || 15);
+    }
+
+    function updateViewToggleUI() {
+      const activeCls = 'rounded-md px-3 py-1 transition bg-white text-stone-900 shadow-sm';
+      const idleCls = 'rounded-md px-3 py-1 transition text-stone-500 hover:text-stone-800';
+      viewCardsBtn.className = state.view === 'cards' ? activeCls : idleCls;
+      viewTableBtn.className = state.view === 'table' ? activeCls : idleCls;
+    }
+
+    async function copyToClipboard(text, btn, defaultLabel) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        btn.innerHTML = `${CHECK_ICON}<span>Copied</span>`;
+        btn.classList.add('border-emerald-300', 'bg-emerald-50', 'text-emerald-700');
+        setTimeout(() => {
+          btn.innerHTML = `${COPY_ICON}<span>${defaultLabel}</span>`;
+          btn.classList.remove('border-emerald-300', 'bg-emerald-50', 'text-emerald-700');
+        }, 1600);
+      } catch {
+        btn.innerHTML = `<span>Copy failed</span>`;
+      }
+    }
+
+    function renderResults() {
+      const list = state.candidates;
+
+      if (!list.length) {
+        resultsSummary.textContent = '0 candidates found.';
+        copyAllBtn.classList.add('hidden');
+        copyAllBtn.classList.remove('inline-flex');
+        resultsContainer.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-stone-300 bg-stone-100/70 px-5 py-6 text-sm text-stone-600">
+            No Gregorian candidates match these constraints. Try setting the weekday or month occurrence back to
+            <strong class="font-medium text-stone-800">Any / unknown</strong>.
+          </div>`;
+        return;
+      }
+
+      const noun = list.length === 1 ? 'candidate' : 'candidates';
+      resultsSummary.innerHTML = `<strong class="font-semibold text-stone-900">${list.length}</strong> proleptic Gregorian ${noun} reconstructed.`;
+
+      if (list.length > 1) {
+        copyAllBtn.classList.remove('hidden');
+        copyAllBtn.classList.add('inline-flex');
+      } else {
+        copyAllBtn.classList.add('hidden');
+        copyAllBtn.classList.remove('inline-flex');
+      }
+
+      if (state.view === 'cards') {
+        const cardsHtml = list.map((item) => {
+          const adhikaBadge = item.intercalary
+            ? '<span class="inline-flex items-center rounded-full bg-crimson-50 border border-red-200 px-2.5 py-0.5 text-xs font-medium text-crimson-600">Adhika · Intercalary</span>'
+            : '<span class="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600">Ordinary month</span>';
+
+          const pakshaCap = item.paksha.charAt(0).toUpperCase() + item.paksha.slice(1);
+
+          return `
+            <article class="bg-white border border-stone-200/90 border-l-4 border-l-crimson-600 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-serif text-2xl font-semibold text-stone-900 leading-tight">
+                      ${escapeHtml(item.gregorian)}
+                    </h3>
+                    <p class="text-xs font-medium text-stone-500 mt-0.5 capitalize">
+                      ${escapeHtml(item.weekday)}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="${escapeHtml(item.gregorian)}"
+                    class="copy-btn shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 px-2.5 py-1.5 text-xs font-medium text-stone-700 transition"
+                    title="Copy date"
+                  >
+                    ${COPY_ICON}<span>Copy</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mt-3.5">
+                  <span class="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700">
+                    ${escapeHtml(pakshaCap)} · Tithi ${escapeHtml(item.tithi)}
+                  </span>
+                  ${adhikaBadge}
+                </div>
+              </div>
+
+              <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-xs border-t border-stone-100 pt-3.5">
+                <dt class="text-stone-400">Lunar month</dt>
+                <dd class="text-stone-800 font-medium">${escapeHtml(item.month)} / ${escapeHtml(item.newar_month)}</dd>
+                <dt class="text-stone-400">Solar ingresses</dt>
+                <dd class="text-stone-800 font-medium">${escapeHtml(item.solar_ingresses)}</dd>
+              </dl>
+            </article>`;
+        }).join('');
+
+        resultsContainer.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cardsHtml}</div>`;
+      } else {
+        const rowsHtml = list.map((item) => `
+          <tr class="border-t border-stone-100 hover:bg-stone-50/70 transition">
+            <td class="py-3 px-4 font-medium text-stone-900 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <span>${escapeHtml(item.gregorian)}</span>
+                <button
+                  type="button"
+                  data-copy="${escapeHtml(item.gregorian)}"
+                  class="copy-btn inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white hover:bg-stone-100 px-2 py-1 text-[11px] font-medium text-stone-600 transition"
+                >
+                  ${COPY_ICON}<span>Copy</span>
+                </button>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-stone-600 capitalize whitespace-nowrap">${escapeHtml(item.weekday)}</td>
+            <td class="py-3 px-3 text-stone-700 whitespace-nowrap">${escapeHtml(item.month)} / ${escapeHtml(item.newar_month)}</td>
+            <td class="py-3 px-3 text-stone-600 capitalize whitespace-nowrap">${escapeHtml(item.paksha)}</td>
+            <td class="py-3 px-3 text-stone-600 tabular-nums">${escapeHtml(item.tithi)}</td>
+            <td class="py-3 px-3">${item.intercalary ? '<span class="text-crimson-600 font-medium">Yes</span>' : 'No'}</td>
+            <td class="py-3 px-4 text-stone-600">${escapeHtml(item.solar_ingresses)}</td>
+          </tr>`).join('');
+
+        resultsContainer.innerHTML = `
+          <div class="bg-white border border-stone-200/90 rounded-2xl shadow-sm overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-stone-50 text-[11px] uppercase tracking-wider text-stone-500">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Gregorian</th>
+                  <th class="py-3 px-3 font-semibold">Weekday</th>
+                  <th class="py-3 px-3 font-semibold">Month / Newar</th>
+                  <th class="py-3 px-3 font-semibold">Paksha</th>
+                  <th class="py-3 px-3 font-semibold">Tithi</th>
+                  <th class="py-3 px-3 font-semibold">Adhika</th>
+                  <th class="py-3 px-4 font-semibold">Solar ingresses</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      }
+    }
+
+    async function runConversion() {
+      const rawYear = yearInput.value.trim();
+      if (!rawYear || !Number.isInteger(Number(rawYear))) {
+        resultsSummary.textContent = '';
+        resultsContainer.innerHTML = `
+          <div class="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+            <strong>Invalid year:</strong> Enter a whole-number Nepal Sambat year.
+          </div>`;
+        return;
+      }
+
+      const intercalaryMap = { any: null, ordinary: false, intercalary: true };
+      const payload = {
+        year: parseInt(rawYear, 10),
+        month: monthSelect.value || null,
+        paksha: state.paksha,
+        tithi: parseInt(tithiSelect.value, 10),
+        weekday: weekdaySelect.value || null,
+        intercalary: intercalaryMap[adhikaSelect.value],
+      };
+
+      loadingIndicator.classList.remove('hidden');
+      try {
+        const res = await fetch('/api/convert', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const detail = typeof data.detail === 'string' ? data.detail : 'Could not resolve date.';
+          throw new Error(detail);
+        }
+        state.candidates = data.candidates;
+        renderResults();
+      } catch (err) {
+        state.candidates = [];
+        resultsSummary.textContent = '';
+        copyAllBtn.classList.add('hidden');
+        copyAllBtn.classList.remove('inline-flex');
+        resultsContainer.innerHTML = `
+          <div class="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+            <strong>Could not resolve date:</strong> ${escapeHtml(err.message)}
+          </div>`;
+      } finally {
+        loadingIndicator.classList.add('hidden');
+      }
+    }
+
+    // Event listeners
+    document.querySelectorAll('.paksha-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.paksha = btn.dataset.paksha;
+        updatePakshaUI();
+      });
+    });
+
+    viewCardsBtn.addEventListener('click', () => {
+      state.view = 'cards';
+      updateViewToggleUI();
+      renderResults();
+    });
+
+    viewTableBtn.addEventListener('click', () => {
+      state.view = 'table';
+      updateViewToggleUI();
+      renderResults();
+    });
+
+    resultsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      copyToClipboard(btn.dataset.copy, btn, 'Copy');
+    });
+
+    copyAllBtn.addEventListener('click', () => {
+      const allDates = state.candidates.map((c) => c.gregorian).join('\n');
+      copyToClipboard(allDates, copyAllBtn, 'Copy all dates');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runConversion();
+    });
+
+    // Init
+    populateMonths();
+    populateWeekdays();
+    updatePakshaUI();
+    updateViewToggleUI();
+    runConversion();
+  </script>
+</body>
+</html>

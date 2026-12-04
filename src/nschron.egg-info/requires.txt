@@ -1,0 +1,7 @@
+pyswisseph>=2.10
+
+[dev]
+pytest>=7.0
+
+[ui]
+gradio>=4.0
