@@ -71,5 +71,5 @@ For machine-readable research notes, see `data/historical_concordances.csv`. No 
 ## References / research notes
 
 - Vanini, *Christian Settlements in Eighteen Century Nepal* gives first-hand Gregorian dates by the Capuchin and first hand NS dates.
-- Mary Shepherd Slusser, *Nepal Mandala*: historical calendar appendix.
-- D. R. Regmi, *Medieval Nepal*; Luciano Petech, *Mediaeval History of Nepal*: historical calendrical alternatives.
+- D. R. Regmi, *Medieval Nepal, Part IV: Select Inscriptions, 1524–1768 A.D.* and Luciano Petech, *Mediaeval History of Nepal*: both these books has a large corpus of converted dates but keep in mind  that both Regmi and Petech give dates in the Julian Calendar while this code gives it in Proleptic Gregorian, so if a date mismatch happens, check if it isn't just a Julian-Gregorian mismatch
+-  Mary Shepherd Slusser, *Nepal Mandala*: historical calendar appendix.
